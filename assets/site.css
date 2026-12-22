@@ -1,3 +1,8 @@
+/*
+Theme Name: Мастерская Анатолия Ежова
+Version: 0.3.0
+Text Domain: ezhov-violins
+*/
 :root {
   --ink: #262721;
   --paper: #faf9f6;
@@ -147,7 +152,7 @@ nav {
       rgba(16, 23, 20, 0.83) 35%,
       rgba(16, 23, 20, 0.1) 90%
     ),
-    url('./workshop-violins-on-wall.webp') center 43% / cover;
+    var(--hero) center 43% / cover;
   color: #fff;
 }
 
@@ -600,7 +605,7 @@ footer .brand {
     min-height: 650px;
     background:
       linear-gradient(90deg, rgba(16, 23, 20, 0.93), rgba(16, 23, 20, 0.55)),
-      url('./workshop-violins-on-wall.webp') 66% center/cover;
+      var(--hero) 66% center/cover;
   }
   .hero-content {
     padding-top: 65px;
@@ -744,3 +749,410 @@ footer .brand {
     font-size: 2.45rem;
   }
 }
+
+.image-placeholder{padding:40px;background:#e8e7e1;color:#6b6d64}
+
+
+/* Navigation and catalogue */
+:root {--accent:#975536;--green:#344e43;--line:#d5d9cf}
+header {border-top:5px solid var(--green)}
+header nav {gap:10px;flex-wrap:wrap;justify-content:center}
+header nav a {font-size:1rem;font-weight:600;padding:12px 18px;border:1px solid #bdc9bf;border-radius:4px;color:var(--green)}
+header nav a:hover,header nav a[aria-current] {background:var(--green);color:white}
+.button {background:var(--green);border-color:var(--green)}
+.hero {display:block;min-height:720px;background:var(--hero) center 50% / cover;color:var(--ink);padding:56px 0}
+.hero::after {display:none}
+.hero-content {width:min(1280px,calc(100% - 96px));margin:auto;padding:36px 40px;position:relative;isolation:isolate}
+.hero-content::before {content:"";position:absolute;inset:0 auto 0 0;width:min(760px,100%);background:rgba(250,249,246,.88);z-index:-1;border-left:5px solid var(--accent)}
+.hero h1 {max-width:680px;font-size:clamp(2.8rem,4.2vw,4.6rem)}
+.hero h1 em {color:#783e26}
+.hero .eyebrow {color:var(--green)}
+.hero-description {color:var(--ink);max-width:620px}
+.hero-caption {font:1.55rem/1.4 Georgia,serif;color:var(--green);margin-top:32px;max-width:640px;margin-bottom:0}
+.hero .button.light {background:var(--green);border-color:var(--green);color:white}
+.hero-link {color:var(--green);border-color:var(--green)}
+.intro-line {color:var(--green)}
+.category-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:36px 0}
+.category-tile {display:flex;flex-direction:column;justify-content:space-between;padding:30px;background:#e4eae3;border:1px solid #becbbc;min-height:160px;border-top:4px solid var(--green)}
+.category-tile:hover {background:#d6e1d4}
+.category-tile h2,.category-tile h3 {font-size:1.7rem;margin-bottom:22px}
+.category-tile span {font-size:.9rem}
+.instrument-help {padding:24px 28px;background:#e5ece3;border-left:3px solid var(--green);margin:35px 0}
+.instrument-help p:last-child {margin:0}
+.instrument-help a {text-decoration:underline;text-underline-offset:4px}
+.back-link {display:inline-flex;gap:12px;align-items:center;font-size:1.1rem;border:1px solid var(--line);padding:10px 20px;margin-bottom:30px;color:var(--green)}
+.back-link span {font-size:1.6rem}
+.card-price {color:var(--accent);font-weight:600}
+.tag {background:var(--green);color:white}
+.master-section {background:#e5eae2}
+.master-layout {align-items:start;gap:70px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.master-copy {max-width:none}
+.master-image {max-width:none}
+.master-image > img {aspect-ratio:4/5;object-fit:cover}
+.master-portraits {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.master-portraits figure,.master-gallery figure {margin:0}
+.master-portraits img {width:100%;aspect-ratio:2/3;object-fit:cover}
+.master-portraits figcaption,.master-gallery figcaption {font-size:.85rem;line-height:1.5;margin-top:12px;color:#4e5e50}
+.master-gallery {display:grid;grid-template-columns:2fr 1fr;gap:32px;margin-top:60px}
+.master-gallery .master-photo-0 {grid-column:1/-1}
+.master-gallery img {width:100%;height:auto;object-fit:contain;background:#d9e0d5}
+.master-gallery .master-photo-0 img {aspect-ratio:3/2}
+.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img {aspect-ratio:4/3}
+.master-gallery .master-photo-2 img {background:#f9f8f2}
+.workshop-band {background:var(--green)}
+.contact-details {border-left-color:#b4c3b0}
+footer {background:#e4eae2}
+@media(max-width:750px) {
+ .hero {min-height:0;background:var(--hero) 60% center / cover;padding:30px 0}
+ .hero-content {width:calc(100% - 40px);padding:28px 22px}
+ .hero h1 {font-size:2.55rem}
+ .hero-caption {font-size:1.35rem}
+ header nav a {padding:10px 12px;font-size:.95rem}
+ .intro-line span:last-child {display:block}
+ .category-grid,.master-layout,.master-gallery {grid-template-columns:1fr}
+ .master-gallery .master-photo-0 {grid-column:auto}
+ .master-portraits {gap:14px}
+ .master-image > img {max-height:550px}
+}
+@media(max-width:750px){header nav{gap:6px}header nav a{padding:10px;font-size:.9rem}}
+
+/* Compact catalogue and balanced photo layout */
+.back-link {border:0;padding:4px 0;font-size:.88rem;gap:8px;margin-bottom:20px;min-height:36px}
+.back-link span {font-size:1.2rem}
+.catalog-page {padding:22px 0 60px}
+.catalog-top .back-link {margin-bottom:16px}
+.catalog-intro {display:grid;grid-template-columns:1.1fr 1fr;background:var(--green);color:#fff;overflow:hidden}
+.catalog-intro > div {padding:35px 38px;align-self:center}
+.catalog-intro .eyebrow {color:#dfba97;margin-bottom:15px}
+.catalog-intro h1 {font-size:clamp(2rem,3.2vw,3.1rem);margin-bottom:18px;letter-spacing:-.03em}
+.catalog-intro p:last-child {font-size:.92rem;color:#e0e6dc;margin-bottom:0}
+.catalog-intro > img {width:100%;height:280px;object-fit:cover;object-position:center 58%}
+.catalog-body .category-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:26px 0}
+.catalog-body .category-tile {display:flex;flex-direction:row;align-items:center;justify-content:start;gap:22px;min-height:112px;padding:22px 8px;background:transparent;border:0;border-bottom:1px solid #cdd4c9;transition:background .2s,padding .2s}
+.catalog-body .category-tile:hover {background:#e5ebe2;padding-left:18px}
+.catalog-body .category-tile h2 {font-size:1.6rem;margin-bottom:6px}
+.catalog-body .category-tile span {font-size:.8rem;color:var(--muted)}
+.catalog-body .category-number {font-family:Georgia,serif;color:var(--accent)!important;font-size:1.15rem!important}
+.catalog-body .category-arrow {margin-left:auto;font-size:1.5rem!important;color:var(--green)!important}
+.hero-content {padding-left:0}
+.hero-content::before {left:calc(-1 * max(48px,(100vw - 1280px)/2));width:calc(740px + max(48px,(100vw - 1280px)/2))}
+.master-section {padding:65px 0}
+.master-layout {grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:55px}
+.master-image > img {height:400px;aspect-ratio:auto;object-position:center 40%}
+.master-portraits {margin-top:22px;gap:16px}
+.master-portraits img {height:200px;aspect-ratio:auto;object-position:center 35%}
+.master-gallery {grid-template-columns:1.3fr 1.1fr 1fr;gap:24px;margin-top:30px}
+.master-gallery .master-photo-0 {grid-column:auto}
+.master-gallery img,.master-gallery .master-photo-0 img,.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img {height:230px;aspect-ratio:auto;object-fit:contain;background:transparent}
+.master-gallery figcaption {font-size:.78rem}
+@media(max-width:1100px) and (min-width:751px){.hero-content::before{left:-28px;width:740px}.master-layout{gap:30px}.master-image > img{height:360px}.master-portraits img{height:170px}}
+@media(max-width:750px){
+ .catalog-page {padding-top:12px}
+ .catalog-intro {grid-template-columns:1fr}
+ .catalog-intro > div {padding:25px}
+ .catalog-intro > img {height:180px}
+ .catalog-body .category-grid {grid-template-columns:1fr;margin-top:15px}
+ .catalog-body .category-tile {min-height:92px;gap:16px;padding:18px 4px}
+ .catalog-body .category-tile h2 {font-size:1.4rem}
+ .hero-content {padding-left:22px}
+ .hero-content::before {left:-20px;width:calc(100% + 20px)}
+ .master-layout {grid-template-columns:1fr;gap:30px}
+ .master-image > img {height:340px;object-fit:contain}
+ .master-portraits img {height:175px;object-fit:contain}
+ .master-gallery {grid-template-columns:1fr 1fr;gap:20px 14px}
+ .master-gallery .master-photo-0 {grid-column:1/-1}
+ .master-gallery .master-photo-0 img {height:230px}
+ .master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img {height:150px}
+}
+.master-image > img {object-position:center 35%}
+.master-portraits {grid-template-columns:1fr}.master-portraits img {height:230px;object-fit:contain}.master-portraits figure {max-width:100%}@media(max-width:750px){.master-portraits img{height:210px}}
+/* Archive photograph: compact portrait with its caption alongside */
+.master-portraits {display:block;margin-top:24px}
+.master-portraits figure {display:grid;grid-template-columns:145px minmax(0,1fr);gap:20px;align-items:center;padding-top:22px;border-top:1px solid #bdc9b8}
+.master-portraits img {width:145px;height:218px;object-fit:contain;aspect-ratio:auto}
+.master-portraits figcaption {margin:0;font:1rem/1.5 Georgia,serif;color:var(--green)}
+.master-gallery {align-items:start;gap:24px;margin-top:32px}
+.master-gallery figure > a {display:flex;align-items:center;justify-content:center;height:225px;background:#dce3d6}
+.master-gallery img,.master-gallery .master-photo-0 img,.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img {height:225px;max-width:100%;object-fit:contain}
+.master-gallery figcaption {margin-top:10px;line-height:1.5}
+@media(max-width:750px){.master-portraits figure{grid-template-columns:120px minmax(0,1fr);gap:18px}.master-portraits img{width:120px;height:180px}.master-gallery{grid-template-columns:1fr;gap:24px}.master-gallery .master-photo-0{grid-column:auto}.master-gallery figure > a,.master-gallery img,.master-gallery .master-photo-0 img,.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img{height:210px}}
+.master-image > img{height:470px}.master-gallery{grid-template-columns:1.2fr 1.2fr 1fr;gap:26px}.master-gallery figure > a,.master-gallery img,.master-gallery .master-photo-0 img,.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img{height:280px}@media(max-width:750px){.master-image > img{height:390px}.master-gallery{grid-template-columns:1fr}.master-gallery figure > a,.master-gallery img,.master-gallery .master-photo-0 img,.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img{height:250px}}
+/* Let the biography flow below the portrait instead of leaving an empty column. */
+.master-layout {display:flow-root}
+.master-image {float:left;width:38%;margin:0 45px 22px 0}
+.master-copy {max-width:none}
+.master-copy h2 {font-size:clamp(3rem,4.5vw,4.7rem)}
+.master-image > img {height:470px}
+.master-gallery {margin-top:24px}
+@media(max-width:750px){.master-layout{display:block}.master-image{float:none;width:100%;margin:0 0 30px}.master-image > img{height:390px}}
+.master-image > img {width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center}
+/* Align the portrait and biography along their lower edge. */
+.master-layout {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:45px;align-items:end}
+.master-image {float:none;width:100%;margin:0}
+.master-image > img {width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+.master-copy {min-width:0}
+.master-copy > .text-link:last-child {margin-bottom:0}
+@media(max-width:750px){.master-layout{grid-template-columns:1fr;gap:30px;align-items:start}.master-image{margin:0}}
+.master-section-title {font:400 clamp(2rem,3vw,2.8rem)/1.15 Georgia,serif;color:var(--green);letter-spacing:-.02em;margin:0 0 30px}
+
+.footer-note .instrument-help {margin:0 0 30px;padding:0 0 24px;border:0;border-bottom:1px solid #becbbc;background:transparent;font-size:.9rem}
+.hero-description {font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.45;font-weight:500;max-width:660px}.hero-caption {font-size:1.15rem;line-height:1.5}@media(max-width:750px){.hero-description{font-size:1.3rem}.hero-caption{font-size:1rem}}
+.hero-description {font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.35;letter-spacing:-.015em}
+.master-copy p:not(.eyebrow):not(.lead) {text-align:justify;text-align-last:left;hyphens:auto}
+.master-copy p:not(.eyebrow):not(.lead) {color:#30372f}
+.back-link {border:1px solid #aebdae;border-radius:4px;padding:7px 14px;min-height:38px;transition:background .2s,border-color .2s}.back-link:hover {background:#e5ebe2;border-color:var(--green)}
+/* Catalogue: editorial heading over a full-width photograph. */
+.catalog-intro {display:block;background:transparent;color:var(--ink);overflow:visible}
+.catalog-intro > div {display:grid;grid-template-columns:1.2fr 1fr;gap:12px 50px;padding:8px 0 28px;align-items:end}
+.catalog-intro .eyebrow {grid-column:1/-1;color:var(--accent);margin:0}
+.catalog-intro h1 {font-size:clamp(2.5rem,4vw,4rem);margin:0;max-width:680px}
+.catalog-intro p:last-child {color:#465348;font-size:1rem;margin:0;padding-bottom:5px}
+.catalog-intro > img {width:100%;height:390px;object-fit:cover;object-position:center 55%;border-bottom:5px solid var(--green)}
+.catalog-body .category-grid {margin-top:24px}
+@media(max-width:750px){.catalog-intro > div{grid-template-columns:1fr;gap:16px;padding:8px 0 24px}.catalog-intro h1{font-size:2.5rem}.catalog-intro p:last-child{font-size:.95rem}.catalog-intro > img{height:300px;object-position:58% center}}
+
+/* Catalogue: photograph beside the category list. */
+.catalog-selection {display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:stretch;margin-top:8px}
+.catalog-photo {min-height:620px;position:relative;background:#e6dfd2}
+.catalog-photo img {position:absolute;width:100%;height:100%;object-fit:cover;object-position:55% center}
+.catalog-categories {padding:18px 0}
+.catalog-categories > .eyebrow {color:var(--accent);margin-bottom:18px}
+.catalog-categories h1 {font-size:clamp(2.4rem,3.8vw,3.8rem);margin-bottom:20px}
+.catalog-description {color:#465348;max-width:440px;font-size:.95rem;margin-bottom:24px}
+.catalog-categories .category-grid {display:block;margin:0 0 25px}
+.catalog-categories .category-tile {display:flex;flex-direction:row;align-items:center;justify-content:start;gap:22px;padding:22px 4px;min-height:78px;background:transparent;border:0;border-bottom:1px solid #c7d0c3}
+.catalog-categories .category-tile:hover {background:#e5ebe2}
+.catalog-categories .category-tile h2 {font-size:1.55rem;margin:0}
+.catalog-categories .category-number {color:var(--accent);font:1rem Georgia,serif}
+.catalog-categories .category-arrow {margin-left:auto;color:var(--green);font-size:1.5rem}
+@media(max-width:1000px){.catalog-selection{gap:30px}.catalog-photo{min-height:580px}.catalog-categories .category-tile{gap:15px}}
+@media(max-width:750px){.catalog-selection{grid-template-columns:1fr;gap:25px}.catalog-photo{min-height:0;height:300px}.catalog-photo img{object-position:center 55%}.catalog-categories{padding:0}.catalog-categories h1{font-size:2.5rem}.catalog-categories .category-tile{padding:20px 4px}.catalog-categories .category-tile h2{font-size:1.4rem}}
+
+/* A photographic collection with five category cards. */
+.collection-heading {display:flex;justify-content:space-between;align-items:end;gap:40px;margin:6px 0 30px}
+.collection-heading .eyebrow {color:var(--accent);margin-bottom:14px}
+.collection-heading h1 {font-size:clamp(2.4rem,4vw,3.8rem);margin:0}
+.collection-heading > p {font-size:.92rem;line-height:1.7;color:#465348;margin:0 0 4px;max-width:380px}
+.collection-scene {position:relative;padding:100px 32px 32px;isolation:isolate;overflow:hidden;background:#d6c6a9}
+.collection-scene > img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-1}
+.collection-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.collection-card {grid-column:span 2;display:grid;grid-template-columns:1fr auto;gap:16px;padding:24px 26px;background:rgba(250,249,246,.96);min-height:210px;border:1px solid rgba(255,255,255,.6);transition:transform .2s,background .2s}
+.collection-card-0,.collection-card-1 {grid-column:span 3}
+.collection-card:hover {transform:translateY(-4px);background:#fff;color:var(--ink)}
+.collection-number {font:italic 1rem Georgia,serif;color:var(--accent)}
+.collection-card > div {grid-column:1/-1}
+.collection-card h2 {font-size:clamp(1.5rem,2.4vw,2.15rem);margin:0 0 8px;letter-spacing:-.025em}
+.collection-card p {margin:0;color:#586152;font-size:.82rem;line-height:1.5}
+.collection-link {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;margin-top:8px}
+.collection-link > span {font-size:1.4rem}
+.collection-card-1,.collection-card-3 {background:rgba(44,68,56,.97);color:#fff;border-color:#516557}
+.collection-card-1 p,.collection-card-3 p {color:#dae2d5}
+.collection-card-1 .collection-number,.collection-card-3 .collection-number {color:#e0b48d}
+.collection-card-1:hover,.collection-card-3:hover {background:#3e5848;color:white}
+.collection-bottom {display:flex;justify-content:space-between;align-items:center;gap:25px;padding-top:22px;font-size:.8rem;color:var(--muted)}
+@media(max-width:900px){.collection-heading{display:block}.collection-heading > p{margin-top:20px;max-width:none}.collection-scene{padding:65px 22px 22px}.collection-card{padding:22px;min-height:200px}}
+@media(max-width:650px){.collection-heading h1{font-size:2.4rem}.collection-heading > p br{display:none}.collection-scene{padding:65px 14px 14px}.collection-grid{grid-template-columns:1fr;gap:12px}.collection-card,.collection-card-0,.collection-card-1{grid-column:auto;min-height:170px;padding:20px}.collection-card h2{font-size:1.7rem}.collection-bottom{align-items:start;flex-direction:column;gap:15px}}
+/* Larger catalogue cards, with a little more of the photograph showing through. */
+.catalog-collection {width:min(1360px,calc(100% - 72px))}
+.collection-scene {padding:115px 32px 36px}
+.collection-card {min-height:240px;padding:30px;grid-template-rows:1fr auto}
+.collection-card > div {align-self:center}
+.collection-card-1,.collection-card-3 {background:rgba(38,62,49,.86)}
+.collection-card-1:hover,.collection-card-3:hover {background:rgba(38,62,49,.92)}
+@media(max-width:900px){.catalog-collection{width:calc(100% - 48px)}.collection-scene{padding:80px 22px 24px}.collection-card{min-height:220px;padding:26px}}
+@media(max-width:650px){.catalog-collection{width:calc(100% - 40px)}.collection-scene{padding:65px 14px 14px}.collection-card{min-height:190px;padding:22px}}
+/* Keep instrument links aligned despite different title lengths. */
+.cards > .card {display:flex;flex-direction:column;min-width:0}
+.cards > .card > .card-image {flex-shrink:0}
+.cards > .card > .text-link:last-child {margin-top:auto;align-self:flex-start}
+.collection-card:not(.collection-card-1):not(.collection-card-3) {background:rgba(250,249,246,.90)}
+.collection-card:not(.collection-card-1):not(.collection-card-3):hover {background:rgba(250,249,246,.95)}
+.collection-topline {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.collection-topline .eyebrow {color:var(--accent);margin:0}.collection-topline .back-link {margin:0;flex-shrink:0}@media(max-width:650px){.collection-topline{gap:12px}.collection-topline .eyebrow{font-size:.65rem;letter-spacing:.12em}.collection-topline .back-link{padding:6px 10px}}
+.collection-back {text-align:left;margin-bottom:20px}.collection-back .back-link {margin:0}
+.master-layout {align-items:start}.master-copy h2 {margin-top:0}
+
+.instrument-video {margin:24px 0}.instrument-video video {width:100%;max-height:520px;object-fit:contain;background:#17231c;border-radius:4px}
+
+.video-library {padding:24px 0 70px;max-width:1120px}
+.video-library-heading {margin:12px 0 30px}
+.video-library-heading .eyebrow {color:var(--accent);margin-bottom:16px}
+.video-library-heading h1 {font-size:clamp(2.5rem,4vw,4rem);margin-bottom:20px}
+.video-library-heading > p:last-child {color:#465348;max-width:650px}
+.video-chapters {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.video-chapters a {padding:10px 15px;border:1px solid #becbbc;background:#e5ebe2;font-size:.85rem}
+.video-recording {scroll-margin-top:24px;padding-bottom:38px;margin-bottom:38px;border-bottom:1px solid var(--line)}
+.video-recording-heading {display:flex;align-items:baseline;justify-content:space-between;gap:25px}
+.video-recording-heading h2 {font-size:clamp(1.7rem,2.7vw,2.5rem);margin-bottom:18px}
+.video-recording-heading > span {color:var(--green);font-size:.9rem;white-space:nowrap}
+.video-library .instrument-video {margin:0}
+.video-library .instrument-video video {width:100%;aspect-ratio:16/9;max-height:none;object-fit:contain;background:#17231c}
+.video-library .prose {margin-top:20px}
+@media(max-width:750px){.video-library{padding-top:18px}.video-recording-heading{gap:15px}.video-recording-heading h2{font-size:1.6rem}.video-chapters a{font-size:.8rem;padding:9px 12px}.video-recording{padding-bottom:25px;margin-bottom:25px}}
+header nav .advice-nav {max-width:260px;line-height:1.35;text-align:center}.video-library-heading h1 {max-width:950px}@media(max-width:750px){header nav .advice-nav{max-width:240px}}
+.footer-note .instrument-help {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}.footer-note .instrument-help p {margin:0}
+.footer-note .instrument-help {display:block}.footer-note .instrument-help p {display:inline}.footer-note .instrument-help p + p::before {content:" "}
+/* Advice library: two columns of video cards, without a duplicate link list. */
+.video-library {max-width:1280px}
+.video-library-heading {margin-bottom:36px}
+.video-recordings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.video-recording {display:flex;flex-direction:column;min-width:0;padding:16px 16px 22px;margin:0;border:1px solid #d5dccf;background:#fff;border-radius:6px;overflow:hidden}
+.video-recording > .instrument-video {order:0}
+.video-recording-heading {order:1;align-items:start;gap:15px;margin-top:20px}
+.video-recording-heading h2 {font-size:clamp(1.3rem,1.9vw,1.65rem);line-height:1.3;margin:0}
+.video-recording-heading > span {font-size:.8rem;background:#e5ebe2;padding:4px 8px;border-radius:3px;margin-top:2px}
+.video-library .video-recording .prose {order:2;margin:16px 0 0}
+.video-library .instrument-video video {border-radius:3px}
+@media(max-width:750px){.video-recordings{grid-template-columns:1fr;gap:22px}.video-recording{padding:12px 12px 18px}.video-recording-heading{margin-top:16px}.video-recording-heading h2{font-size:1.4rem}}
+
+/* Keep the advice heading on one line on desktop. */
+.video-library-heading h1 {max-width:none;font-size:clamp(1.7rem,3vw,3rem);line-height:1.15}
+@media(min-width:1000px){.video-library-heading h1{white-space:nowrap}}
+
+/* Warm workshop colours for the advice page. */
+.video-library-heading {position:relative;padding:14px 0 24px;border-bottom:1px solid #d5ddcf}
+.video-library-heading::after {content:"";position:absolute;bottom:-2px;left:0;width:90px;height:3px;background:#ad6844}
+.video-library-heading h1 {color:#314e40}
+.video-recording {background:#e8eee5;border-color:#cdd8c8;box-shadow:0 5px 18px rgba(49,78,64,.04)}
+.video-recording:nth-child(even) {background:#faf9f6;border-color:#deded5}
+.video-recording-heading h2 {color:#293e33}
+.video-recording-heading > span {color:#774426;background:#e7ceb0;border:1px solid rgba(151,94,49,.12)}
+
+/* Alternate both rows and columns. */
+.video-recording:nth-child(n) {background:#e8eee5;border-color:#cdd8c8}
+.video-recording:nth-child(4n + 2),.video-recording:nth-child(4n + 3) {background:#faf9f6;border-color:#deded5}
+@media(max-width:750px){
+ .video-recording:nth-child(n){background:#e8eee5;border-color:#cdd8c8}
+ .video-recording:nth-child(even){background:#faf9f6;border-color:#deded5}
+}
+
+/* Match video duration badges to the green navigation button. */
+.video-recording-heading > span {background:#344f43;color:#fff;border-color:#344f43}
+
+/* Bring the advice title a little closer to the back button. */
+.video-library > .back-link {margin-bottom:12px}
+.video-library-heading {margin-top:6px;padding-top:6px}
+
+/* Compact spacing below the header on the restorations listing. */
+.restoration-list {padding-top:24px}
+.restoration-list > .eyebrow {margin-bottom:14px}
+.restoration-list > .back-link {margin-bottom:18px}
+.restoration-list > h1 {margin-bottom:30px}
+@media(max-width:750px){.restoration-list{padding-top:18px}}
+
+/* Use the advice heading colour for the main section titles. */
+.restoration-list > h1,.collection-heading h1 {color:#314e40}
+
+/* Slightly smaller restorations title. */
+.restoration-list > h1 {font-size:clamp(2.2rem,3.8vw,3.8rem)}
+
+/* Visitor reviews and moderated submission form. */
+.reviews-page{padding:24px 0 70px}
+.reviews-heading{margin:8px 0 34px;border-bottom:1px solid #d5ddcf;padding-bottom:20px}
+.reviews-heading h1{color:#314e40;font-size:clamp(2.5rem,4.4vw,4.4rem);margin-bottom:16px}
+.reviews-heading p{color:#465348;margin:0}
+.reviews-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}
+.review-list{display:grid;gap:22px;min-width:0}
+.review-card,.review-empty,.review-form-panel{padding:28px;background:#e8eee5;border:1px solid #ced8c8;border-radius:6px;min-width:0}
+.review-card:nth-child(even),.review-form-panel{background:#faf9f6;border-color:#deded5}
+.review-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.review-card h2{font-size:1.6rem;color:#314e40;margin:0}
+.review-stars{color:#94603b;letter-spacing:2px;white-space:nowrap}
+.review-card p{white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0}
+.review-card time{color:#616a5d;font-size:.8rem}
+.review-empty h2,.review-form-panel h2{font-size:1.9rem;color:#314e40;margin-bottom:16px}
+.review-empty p,.review-form-panel>p{margin-bottom:20px;color:#465348}
+.review-form-panel form{display:grid;gap:16px}
+.review-form-panel label{display:grid;gap:6px}
+.review-form-panel input:not([type=checkbox]),.review-form-panel select,.review-form-panel textarea{width:100%;padding:11px 12px;border:1px solid #aebdae;border-radius:4px;background:#fff;color:#293e33;font:inherit;min-width:0}
+.review-form-panel textarea{resize:vertical}
+.review-form-panel .review-consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;line-height:1.5}
+.review-consent input{margin-top:5px;accent-color:#344f43;flex-shrink:0}
+.review-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.review-form-panel .button{justify-self:start;cursor:pointer;font:inherit}
+.review-form-panel button:disabled{opacity:.7;cursor:default}
+#review-result{margin:0;min-height:0}
+#review-result:empty{display:none}
+.review-success{color:#314e40;border-left:3px solid #344f43;padding-left:12px}
+.review-error{color:#9a382a}
+@media(max-width:850px){.reviews-layout{grid-template-columns:1fr;gap:24px}.review-card,.review-empty,.review-form-panel{padding:22px}}
+
+/* Compact reviews heading. */
+.reviews-page > .back-link {margin-bottom:12px}
+.reviews-heading {margin-top:0}
+.reviews-heading h1 {font-size:clamp(2.2rem,3.8vw,3.8rem);margin-bottom:14px}
+.review-demo {display:inline-block;font: .75rem/1.4 Arial,sans-serif;color:#616a5d;background:#f0ede5;padding:4px 8px;border-radius:3px;margin-top:12px}
+
+/* Archive navigation above the workshop label, close to the header. */
+.archive-list {padding-top:24px}
+.archive-list > .back-link {margin-bottom:20px}
+.archive-list > .eyebrow {margin-bottom:16px}
+@media(max-width:750px){.archive-list{padding-top:18px}}
+
+/* Consistent back navigation at the top of every detail page. */
+.detail-page {padding-top:24px}
+.detail-page > .back-link {margin-bottom:20px}
+.detail-page > .eyebrow {margin-bottom:16px}
+@media(max-width:750px){.detail-page{padding-top:18px}}
+
+/* Warm, light framing for the master's photographs. */
+.master-section {background:#e5eae2;border-top:1px solid #e0d7c9;border-bottom:1px solid #e0d7c9}
+.master-section-title {padding-bottom:14px;border-bottom:1px solid #d5c2a8}
+.master-image > img {padding:8px;background:#fcfaf6;border:1px solid #bba382;box-shadow:0 6px 20px rgba(90,65,37,.06)}
+.master-gallery figure > a {padding:8px;background:#fcfaf6;border:1px solid #bba382;box-shadow:0 4px 14px rgba(90,65,37,.05)}
+.master-gallery img,.master-gallery .master-photo-0 img,.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img {max-height:100%}
+.master-image > span,.master-image figcaption,.master-gallery figcaption {color:#354337}
+
+/* Fit gallery frames to the complete photographs with narrower margins. */
+.master-gallery {grid-template-columns:1.333fr 1.5fr 1.414fr}
+.master-gallery figure > a {height:auto;padding:5px}
+.master-gallery img,.master-gallery .master-photo-0 img,.master-gallery .master-photo-1 img,.master-gallery .master-photo-2 img {width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+@media(max-width:750px){.master-gallery{grid-template-columns:1fr}.master-gallery figure > a{height:auto}}
+
+/* Warm frames around instrument and restoration cards. */
+.cards > .card {border:1px solid #bfc3bb;padding:12px 12px 18px;background:#fcfaf6;box-shadow:none}
+.cards > .card > .card-image {margin-bottom:4px}
+.cards > .card > .text-link:last-child {margin-top:auto}
+@media(max-width:750px){.cards > .card{padding:9px 9px 16px}}
+
+/* Match the master's photo frames to the subtle grey card borders. */
+.master-image > img,.master-gallery figure > a {border-color:#bfc3bb;box-shadow:none}
+.master-section-title {border-bottom-color:#bfc3bb}
+.master-section {border-top-color:#bfc3bb;border-bottom-color:#bfc3bb}
+
+/* Shared breadcrumbs below the back button on internal pages. */
+.breadcrumbs {margin:0 0 22px;color:#566052;font-size:.92rem;line-height:1.55}
+.breadcrumbs ol {display:flex;flex-wrap:wrap;gap:6px 0;list-style:none;padding:0;margin:0}
+.breadcrumbs li {display:flex;align-items:baseline;min-width:0;overflow-wrap:anywhere}
+.breadcrumbs li + li::before {content:"/";margin:0 10px;color:#959b90}
+.breadcrumbs a {color:#344f43;text-decoration:underline;text-decoration-color:#bcc4b7;text-underline-offset:4px}
+.breadcrumbs a:hover {color:#845339}
+.breadcrumbs [aria-current="page"] {color:#62695e}
+.collection-back .breadcrumbs {margin-top:18px;margin-bottom:0}
+@media(max-width:750px){.breadcrumbs{font-size:.86rem}.breadcrumbs li + li::before{margin:0 7px}}
+
+/* Slightly smaller catalogue category headings. */
+.archive-list:not(.restoration-list) > h1 {font-size:clamp(2.4rem,4.2vw,4.2rem)}
+
+/* Justify instrument and restoration descriptions. */
+.detail-page .prose p {text-align:justify;text-align-last:left;hyphens:auto}
+
+/* Matching grey frames for detail photographs and thumbnails. */
+.detail-page .detail > div > img {border:1px solid #bfc3bb;padding:5px}
+.detail-page .gallery > a {display:block;border:1px solid #bfc3bb;padding:4px;background:#fcfaf6}
+
+
+
+.review-screenshot {display:block;margin:18px 0}.review-screenshot img{width:100%;height:auto;border:1px solid #bfc3bb}
+
+/* Equal line height and vertical alignment for all navigation labels. */
+header nav {align-items:stretch}
+header nav a,header nav .advice-nav {display:inline-flex;align-items:center;justify-content:center;line-height:1.5}
+
+/* Breadcrumbs first, then the back button on internal pages. */
+.breadcrumbs {margin:0 0 16px}
+.collection-back .breadcrumbs {margin-top:0;margin-bottom:16px}
+
+/* Shared content width and side margins across internal pages. */
+.catalog-collection {width:min(1280px,calc(100% - 96px))}
+@media(max-width:1100px){.catalog-collection{width:calc(100% - 56px)}}
+@media(max-width:750px){.catalog-collection{width:calc(100% - 40px)}}
