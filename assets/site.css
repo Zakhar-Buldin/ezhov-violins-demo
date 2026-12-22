@@ -1156,3 +1156,7 @@ header nav a,header nav .advice-nav {display:inline-flex;align-items:center;just
 .catalog-collection {width:min(1280px,calc(100% - 96px))}
 @media(max-width:1100px){.catalog-collection{width:calc(100% - 56px)}}
 @media(max-width:750px){.catalog-collection{width:calc(100% - 40px)}}
+
+/* Explicit background geometry also works in the static export. */
+.hero {background-size:cover;background-position:center 50%;background-repeat:no-repeat}
+@media(max-width:750px){.hero{background-position:60% center}}
