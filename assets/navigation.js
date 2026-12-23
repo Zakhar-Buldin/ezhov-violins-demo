@@ -4,12 +4,25 @@ document.addEventListener("play",event=>{if(event.target.tagName!=="VIDEO")retur
 const reviewForm=document.getElementById('review-form');
 if(reviewForm) reviewForm.addEventListener('submit',async event=>{
  event.preventDefault();
+ const photos=[...reviewForm.querySelector('[name="photos[]"]').files];
+ if(photos.length>3 || photos.some(file=>file.size>5*1024*1024)){document.getElementById('review-result').textContent='Можно прикрепить до 3 фотографий по 5 МБ.';return;}
  const button=reviewForm.querySelector('button[type="submit"]');
  const result=document.getElementById('review-result');
  button.disabled=true;result.textContent='Отправляем отзыв…';result.className='';
  try {
-  const response=await fetch(reviewForm.action,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(new FormData(reviewForm)),signal:AbortSignal.timeout(15000)});
+  const response=await fetch(reviewForm.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(reviewForm),signal:AbortSignal.timeout(90000)});
   const data=await response.json();result.textContent=data.message;result.className=response.ok?'review-success':'review-error';
   if(response.ok){reviewForm.reset();button.textContent='Отзыв отправлен';}else{button.disabled=false;}
  }catch{result.textContent='Не удалось отправить отзыв. Проверьте соединение и попробуйте ещё раз.';result.className='review-error';button.disabled=false;}
+});
+
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-review-toggle]');if(!button)return;
+ const container=button.closest('.review-details');const open=container.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));
+});
+
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-biography-toggle]');if(!button)return;
+ const biography=document.getElementById(button.getAttribute('aria-controls'));
+ const open=biography.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'Свернуть биографию':'Читать полностью';
 });
