@@ -1,3 +1,4 @@
+document.addEventListener('submit',event=>{if(event.target.matches('form[data-demo]')){event.preventDefault();event.stopImmediatePropagation();}},true);
 document.addEventListener('click', event => { const link=event.target.closest('a[data-back]'); if (!link) return; try { const ref=new URL(document.referrer); if(ref.origin===location.origin && history.length>1) { event.preventDefault(); history.back(); } } catch {} });
 document.addEventListener("play",event=>{if(event.target.tagName!=="VIDEO")return;document.querySelectorAll("video").forEach(video=>{if(video!==event.target)video.pause();});},true);
 
@@ -26,3 +27,14 @@ document.addEventListener('click',event=>{
  const biography=document.getElementById(button.getAttribute('aria-controls'));
  const open=biography.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'Свернуть биографию':'Читать полностью';
 });
+
+// Native modal provides focus trapping, Escape handling and focus restoration.
+const reviewDialog=document.getElementById('review-dialog');
+if(reviewDialog){
+ document.querySelector('[data-review-open]')?.addEventListener('click',()=>reviewDialog.showModal());
+ reviewDialog.querySelector('[data-review-close]')?.addEventListener('click',()=>reviewDialog.close());
+ let reviewBackdropDown=false;
+ const outsideReviewDialog=event=>{const box=reviewDialog.getBoundingClientRect();return event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom;};
+ reviewDialog.addEventListener('pointerdown',event=>{reviewBackdropDown=event.target===reviewDialog&&outsideReviewDialog(event);});
+ reviewDialog.addEventListener('click',event=>{if(reviewBackdropDown&&event.target===reviewDialog&&outsideReviewDialog(event))reviewDialog.close();reviewBackdropDown=false;});
+}
