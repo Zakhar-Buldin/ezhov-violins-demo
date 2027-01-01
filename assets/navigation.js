@@ -1,4 +1,18 @@
 document.addEventListener('submit',event=>{if(event.target.matches('form[data-demo]')){event.preventDefault();event.stopImmediatePropagation();}},true);
+// The public static demo shows a large poster; video files stay in the full site.
+document.addEventListener('click',event=>{
+ const tile=event.target.closest('[data-video-open][data-demo-video]');if(!tile)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const dialog=document.createElement('dialog');dialog.className='detail-video-modal';dialog.setAttribute('aria-label','Просмотр видео');
+ dialog.innerHTML='<div class="detail-video-toolbar"><span></span><button type="button" aria-label="Закрыть видео">×</button></div><img alt="Обложка видео" style="width:100%;max-height:70dvh;object-fit:contain"><p style="padding:12px 18px;margin:0;color:#fff">Видео доступно в полной версии сайта.</p>';
+ dialog.querySelector('span').textContent=(tile.getAttribute('aria-label')||'Видео').replace(/^Открыть видео: /,'');
+ const poster=tile.dataset.videoPoster||tile.querySelector('img')?.src;
+ if(poster)dialog.querySelector('img').src=poster;else dialog.querySelector('img').remove();
+ document.body.append(dialog);dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ dialog.addEventListener('close',()=>{dialog.remove();tile.focus();});dialog.showModal();
+},true);
+
 document.addEventListener('click', event => { const link=event.target.closest('a[data-back]'); if (!link) return; try { const ref=new URL(document.referrer); if(ref.origin===location.origin && history.length>1) { event.preventDefault(); history.back(); } } catch {} });
 document.addEventListener("play",event=>{if(event.target.tagName!=="VIDEO")return;document.querySelectorAll("video").forEach(video=>{if(video!==event.target)video.pause();});},true);
 
@@ -158,3 +172,116 @@ if(document.querySelector('.review-screenshot, .review-photos a, [data-photo-mai
 
 // The main detail photograph remains keyboard accessible without changing its layout.
 document.addEventListener('keydown',event=>{if(event.target.matches('[data-photo-main], [data-photo-master]')&&(event.key==='Enter'||event.key===' ')){event.preventDefault();event.target.click();}});
+
+// Instrument/restoration video tiles open a responsive player above the page.
+if (document.querySelector('[data-video-open]')) {
+ const modal = document.createElement('dialog');
+ modal.className = 'detail-video-modal';
+ modal.setAttribute('aria-label', 'Просмотр видео');
+ modal.innerHTML = '<div class="detail-video-toolbar"><span>Видео инструмента / реставрации</span><button type="button" aria-label="Закрыть видео">×</button></div><div class="detail-video-stage"><video controls playsinline preload="none"></video><button type="button" class="detail-video-play" aria-label="Воспроизвести видео"><span aria-hidden="true">▶</span></button></div>';
+ document.body.append(modal);
+ const player = modal.querySelector('video');
+ const playSurface = modal.querySelector('.detail-video-play');
+ playSurface.addEventListener('click', async () => {
+  playSurface.disabled = true;
+  try { await player.play(); }
+  catch { playSurface.hidden = false; }
+  finally { playSurface.disabled = false; }
+ });
+ player.addEventListener('play', () => { playSurface.hidden = true; });
+ player.addEventListener('pause', () => { playSurface.hidden = false; });
+ player.addEventListener('ended', () => { playSurface.hidden = false; });
+ player.addEventListener('emptied', () => { playSurface.hidden = false; });
+ let opener;
+ document.addEventListener('click', event => {
+  const tile = event.target.closest('[data-video-open]');
+  if (!tile) return;
+  opener = tile;
+  const videoTitle = (tile.getAttribute('aria-label') || 'Видео').replace(/^Открыть видео: /, '');
+  modal.querySelector('.detail-video-toolbar span').textContent = videoTitle;
+  player.setAttribute('aria-label', videoTitle);
+  player.src = tile.dataset.videoSrc;
+  if (tile.dataset.videoPoster) player.poster = tile.dataset.videoPoster;
+  else player.removeAttribute('poster');
+  playSurface.hidden = false;
+  modal.showModal();
+ });
+ modal.querySelector('button').addEventListener('click', () => modal.close());
+ modal.addEventListener('close', () => {
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  opener?.focus();
+ });
+ let backdropDown = false;
+ const outside = event => {
+  const box = modal.getBoundingClientRect();
+  return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+ };
+ modal.addEventListener('pointerdown', event => { backdropDown = event.target === modal && outside(event); });
+ modal.addEventListener('click', event => { if (backdropDown && event.target === modal && outside(event)) modal.close(); backdropDown = false; });
+}
+
+// Optional categories, combined search and progressive paging for advice videos.
+const adviceLibrary=document.querySelector('[data-video-library]');
+if(adviceLibrary){
+ const cards=[...adviceLibrary.querySelectorAll('[data-advice-card]')];
+ const controls=adviceLibrary.querySelector('[data-advice-controls]');
+ if(controls){
+  const search=controls.querySelector('[data-advice-search]');
+  const more=adviceLibrary.querySelector('[data-advice-more]');
+  const normal=value=>value.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+  const records=cards.map(card=>({card,topics:card.dataset.topics.split(',').filter(Boolean),text:normal(card.textContent)}));
+  const filter=controls.querySelector('[data-advice-filter]');
+  const filterState=controls.querySelector('[data-advice-filter-state]');
+  document.addEventListener('click',event=>{if(filter.open&&!filter.contains(event.target))filter.open=false;});
+  filter.addEventListener('keydown',event=>{if(event.key==='Escape'){filter.open=false;filter.querySelector('summary').focus();}});
+  let topic='all',limit=9;
+  function update(){
+   const words=normal(search.value).split(/\s+/).filter(Boolean);
+   const matching=records.filter(item=>(topic==='all'||(topic==='none'?!item.topics.length:item.topics.includes(topic)))&&words.every(word=>item.text.includes(word)));
+   const visible=new Set(matching.slice(0,limit).map(item=>item.card));
+   cards.forEach(card=>{card.hidden=!visible.has(card);});
+   const columns=matchMedia('(max-width:750px)').matches?1:2;
+   matching.slice(0,limit).forEach((item,index)=>{
+    item.card.dataset.tone=(Math.floor(index/columns)+index%columns)%2?'light':'green';
+   });
+   controls.querySelectorAll('[data-advice-topic]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.adviceTopic===topic)));
+   filterState.hidden=topic==='all';
+   more.hidden=matching.length<=limit;
+   adviceLibrary.querySelector('[data-advice-empty]').hidden=matching.length>0;
+   controls.querySelector('[data-advice-results]').textContent=`Показано ${Math.min(limit,matching.length)} из ${matching.length}`;
+  }
+  controls.addEventListener('click',event=>{const button=event.target.closest('[data-advice-topic]');if(!button)return;topic=button.dataset.adviceTopic;limit=9;update();filter.open=false;filter.querySelector('summary').focus();});
+  search.addEventListener('input',()=>{limit=9;update();});
+  more.addEventListener('click',()=>{limit+=9;update();});
+  window.addEventListener('resize',update);
+  controls.hidden=false;update();
+ }
+}
+
+// Keep the mobile workshop label as wide as the name, including after fonts load.
+const headerBrand=document.querySelector('.brand-with-mark .brand-copy');
+if(headerBrand){
+ const name=headerBrand.querySelector('.brand-name'),tagline=headerBrand.querySelector('.brand-tagline');
+ const context=document.createElement('canvas').getContext('2d');
+ function fitBrandTagline(){
+  if(!name||!tagline||!context)return;
+  for(const key of ['--brand-name-width','--brand-tagline-size','--brand-tagline-spacing'])headerBrand.style.removeProperty(key);
+  if(!matchMedia('(max-width:1366px)').matches)return;
+  const width=name.getBoundingClientRect().width;
+  const style=getComputedStyle(tagline),text=tagline.textContent.toLocaleUpperCase('ru');
+  const base=Number.parseFloat(style.fontSize);
+  context.font=`${style.fontWeight} ${base}px ${style.fontFamily}`;
+  const raw=context.measureText(text).width;
+  if(!width||!raw)return;
+  const size=Math.min(base,width/raw*base);
+  context.font=`${style.fontWeight} ${size}px ${style.fontFamily}`;
+  const spacing=Math.max(0,(width-context.measureText(text).width)/text.length);
+  headerBrand.style.setProperty('--brand-name-width',width+'px');
+  headerBrand.style.setProperty('--brand-tagline-size',size+'px');
+  headerBrand.style.setProperty('--brand-tagline-spacing',spacing+'px');
+ }
+ fitBrandTagline();window.addEventListener('resize',fitBrandTagline);
+ document.fonts?.ready.then(fitBrandTagline);
+}
